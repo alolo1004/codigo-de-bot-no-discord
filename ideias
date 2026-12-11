@@ -1,0 +1,93 @@
+🌍 Projeto Star — Bot de Conscientização Climática
+
+📌 Sobre o projeto
+
+Qual é o nome do projeto?
+
+ Projeto GAIA
+
+Qual problema relacionado às mudanças climáticas o projeto pretende abordar?
+
+O projeto pretende abordar a falta de informação e conscientização sobre os riscos das mudanças climáticas. Muitas pessoas não conhecem as consequências do aquecimento global, como enchentes, secas, ondas de calor e incêndios florestais. Esse problema é importante porque afeta o meio ambiente, a saúde e a qualidade de vida da população.
+
+Por que você escolheu esse problema?
+
+Escolhi esse problema porque as mudanças climáticas estão cada vez mais presentes em nossas vidas. Durante minha pesquisa, percebi a importância de informar as pessoas sobre os riscos ambientais e mostrar que existem atitudes que podem ajudar a diminuir esses impactos.
+
+🎯 Objetivos
+
+Qual é o objetivo principal do projeto?
+
+Criar um bot que informe e conscientize as pessoas sobre os riscos das mudanças climáticas, além de apresentar dicas de como ajudar a reduzir seus impactos.
+
+Quem é o público-alvo?
+
+Estudantes, professores e qualquer pessoa interessada em aprender sobre as mudanças climáticas e a preservação do meio ambiente.
+
+Como o projeto poderá ajudar?
+
+O projeto poderá compartilhar informações sobre os riscos climáticos, explicar suas causas e consequências e incentivar hábitos sustentáveis, como economizar água e energia, reciclar e evitar desperdícios.
+
+💡 Solução proposta
+
+Como o programa funcionará?
+
+O programa será um bot para Discord desenvolvido em Python. Os usuários poderão digitar comandos no chat para receber informações, curiosidades e dicas relacionadas às mudanças climáticas.
+
+Quais serão as principais funcionalidades?
+
+Informar os riscos das mudanças climáticas, como enchentes, secas e ondas de calor.
+
+Explicar as causas e consequências do aquecimento global.
+
+Fornecer dicas de atitudes sustentáveis para ajudar o planeta.
+
+Compartilhar curiosidades sobre o clima.
+
+Apresentar fontes confiáveis para consulta.
+
+Qual será o diferencial do projeto?
+
+O diferencial será não apenas informar sobre os problemas ambientais, mas também ensinar maneiras práticas de ajudar a reduzir seus impactos. Tudo isso de forma simples, interativa e acessível pelo Discord.
+
+🌱 Relação com as mudanças climáticas
+
+Quais aspectos do tema serão abordados?
+
+O projeto abordará as causas das mudanças climáticas, seus riscos e consequências para a população e para o meio ambiente, além de formas de enfrentamento e atitudes que podem ajudar a diminuir seus impactos.
+
+Quais fontes serão utilizadas na pesquisa?
+
+ONU — O que são mudanças climáticas?
+https://brasil.un.org/pt-br/175180-o-que-s%C3%A3o-mudan%C3%A7as-clim%C3%A1ticas
+
+ONU — Causas e efeitos das mudanças climáticas:
+https://www.un.org/pt/climatechange/science/causes-effects-climate-change
+
+🛠️ Tecnologias utilizadas
+
+Quais tecnologias você pretende utilizar e por quê?
+
+Python: linguagem utilizada para programar o funcionamento do bot.
+
+Bibliotecas:
+
+discord.py: conectar o bot ao Discord.
+
+requests: buscar informações na internet.
+
+asyncio: executar tarefas sem bloquear o bot.
+
+Frameworks: inicialmente, não será necessário utilizar um framework.
+
+APIs ou banco de dados: poderão ser utilizadas APIs de fontes confiáveis para obter informações ambientais atualizadas. Inicialmente, as informações também poderão ficar armazenadas no próprio código.
+
+🚀 Funcionalidades futuras
+
+O que você pretende implementar em versões futuras?
+
+Pretendo adicionar informações climáticas de diferentes regiões, alertas sobre riscos ambientais, gráficos com dados climáticos, notícias atualizadas e novas dicas sustentáveis para incentivar a participação dos usuários.
+
+👥 Autores
+
+Aluno: [Aloisio]
