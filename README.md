@@ -1,83 +1,149 @@
 import discord
 from discord.ext import commands
+import requests
+import pyttsx3
+from googletrans import Translator
+import asyncio
 
-import tensorflow as tf
-import numpy as np
-from PIL import Image
+# ==============================
+# CONFIGURACAO DO BOT
+# ==============================
 
-
-def get_class(model_path, labels_path, image_path):
-
-    # Carrega o modelo
-    model = tf.keras.models.load_model(model_path)
-
-    # Carrega os labels
-    with open(labels_path, "r", encoding="utf-8") as file:
-        labels = [line.strip() for line in file.readlines()]
-
-    # Abre a imagem
-    image = Image.open(image_path).convert("RGB")
-
-    # Redimensiona para o tamanho esperado pelo modelo
-    image = image.resize((224, 224))
-
-    # Converte para array
-    image_array = np.asarray(image)
-
-    # Normaliza os pixels
-    image_array = (image_array.astype(np.float32) / 127.5) - 1
-
-    # Adiciona dimensão do batch
-    image_array = np.expand_dims(image_array, axis=0)
-
-    # Faz a previsão
-    prediction = model.predict(image_array, verbose=0)
-
-    # Pega a classe com maior probabilidade
-    index = np.argmax(prediction)
-
-    confidence = prediction[0][index]
-
-    return f"{labels[index]} ({confidence * 100:.2f}%)"
-
-
-# Configuração do Discord
 intents = discord.Intents.default()
 intents.message_content = True
 
-bot = commands.Bot(command_prefix='$', intents=intents)
+bot = commands.Bot(
+    command_prefix="!",
+    intents=intents
+)
 
+# ==============================
+# CONFIGURACAO DA VOZ
+# ==============================
+
+voz = pyttsx3.init()
+
+voz_encontrada = False
+
+for v in voz.getProperty("voices"):
+    nome = v.name.lower()
+
+    if "maria" in nome or "portuguese" in nome:
+        voz.setProperty("voice", v.id)
+        voz_encontrada = True
+
+        print("Voz selecionada:", v.name)
+        break
+
+if not voz_encontrada:
+    print("Aviso: voz em portugues nao encontrada.")
+
+voz.setProperty("rate", 175)
+voz.setProperty("volume", 1.0)
+
+
+def falar(texto):
+    try:
+        voz.say(texto)
+        voz.runAndWait()
+
+    except Exception as erro:
+        print("Erro na voz:", erro)
+
+
+# ==============================
+# BUSCAR E TRADUZIR CURIOSIDADE
+# ==============================
+
+def buscar_fato():
+
+    url = "https://uselessfacts.jsph.pl/random.json"
+
+    try:
+        print("Buscando curiosidade...")
+
+        resposta = requests.get(url, timeout=15)
+        resposta.raise_for_status()
+
+        dados = resposta.json()
+        fato_ingles = dados["text"]
+
+        print("Fato encontrado:", fato_ingles)
+        print("Traduzindo para portugues...")
+
+        try:
+            tradutor = Translator()
+
+            traducao = tradutor.translate(
+                fato_ingles,
+                src="en",
+                dest="pt"
+            )
+
+            fato_portugues = traducao.text
+
+            print("Traducao:", fato_portugues)
+
+            return fato_portugues
+
+        except Exception as erro:
+            print("Erro na traducao:", repr(erro))
+
+            return (
+                "Nao consegui traduzir esta curiosidade. "
+                "O texto original e: " + fato_ingles
+            )
+
+    except Exception as erro:
+        print("Erro ao buscar curiosidade:", repr(erro))
+
+        return "Nao foi possivel buscar uma curiosidade agora."
+
+
+# ==============================
+# COMANDO !START
+# ==============================
+
+@bot.command()
+async def start(ctx):
+
+    mensagem = (
+        f"Ola, {ctx.author.name}! "
+        "Seja bem-vindo ao meu bot de curiosidades!"
+    )
+
+    await ctx.send(mensagem)
+
+
+# ==============================
+# COMANDO !FACT
+# ==============================
+
+@bot.command()
+async def fact(ctx):
+
+    await ctx.send("Estou procurando uma curiosidade...")
+
+    fato = await asyncio.to_thread(buscar_fato)
+
+    await ctx.send("Curiosidade: " + fato)
+
+    # Le a curiosidade no computador
+    await asyncio.to_thread(falar, fato)
+
+
+# ==============================
+# EVENTO DE CONEXAO
+# ==============================
 
 @bot.event
 async def on_ready():
-    print(f'Bot conectado com sucesso como {bot.user}')
 
+    print("==============================")
+    print("BOT CONECTADO COM SUCESSO!")
+    print("Nome:", bot.user)
+    print("==============================")
+TOKEN = ""
 
-@bot.command()
-async def check(ctx):
+bot.run('')
 
-    if ctx.message.attachments:
-
-        for attachment in ctx.message.attachments:
-
-            file_name = attachment.filename
-
-            # Salva a imagem
-            await attachment.save(f"./{file_name}")
-
-            # Classifica a imagem
-            resultado = get_class(
-                model_path="./keras_model.h5",
-                labels_path="labels.txt",
-                image_path=f"./{file_name}"
-            )
-
-            # Envia o resultado no Discord
-            await ctx.send(resultado)
-
-    else:
-        await ctx.send("Você esqueceu de enviar a imagem :(")
-
-
-# Coloque aqui o NOVO token do seu bot
-bot.run("SEU_NOVO_TOKEN_AQUI")
